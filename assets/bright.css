@@ -223,7 +223,13 @@ table.tbl td:first-child { font-weight: 600; white-space: nowrap; }
 .note { font-size: 14.5px; color: var(--muted); }
 
 /* motion */
-@media (prefers-reduced-motion: no-preference) { .js .rv { opacity: 0; transform: translateY(18px); } .js .hero .rv, .js .page-hero .rv { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+  .js .rv.in, .js .hero .rv, .js .page-hero .rv { opacity: 1; transform: none; }
+  html { scroll-behavior: smooth; }
+  .stack.three .card.se { animation: deal-l 1s cubic-bezier(.16,1,.3,1) both; } .stack.three .card.at { animation: deal-r 1s cubic-bezier(.16,1,.3,1) both; } .stack.three .card.el { animation: deal-c .9s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes deal-l { from { transform: translate(38%, 10%) rotate(0); } } @keyframes deal-r { from { transform: translate(-38%, 10%) rotate(0); } } @keyframes deal-c { from { transform: translateY(8%); } }
+}
 .results.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 
 .contact :focus-visible { outline-color: #fff; }
@@ -295,11 +301,11 @@ a.go { text-decoration: none; color: inherit; }
 /* ---- case study colour bands: every accent on a page comes from its own set ---- */
 .t-ats { --band: #0d0d12; --on: #fff; --on2: #c9cad2; --hi: #ffd400; --accent: #0d0d12; --btn: #ffd400; --btn-ink: #0d0d12; --btn-h: #ffdf40; --pop: #ffd400; --fig: #ffd400; --fig-ink: #0d0d12; --fig-num: #0d0d12; --dark: #0d0d12; --dark2: #c9cad2; --dark-card: #1c1c24; --bg2: #f5f4ee; }
 .t-ele { --band: #f8a9b4; --on: #1c0a10; --on2: #4d1f2b; --hi: #1c0a10; --accent: #b3214c; --btn: #1c0a10; --btn-ink: #ffc2ca; --btn-h: #3a1420; --play: #f8a9b4; --play-ink: #1c0a10; --pop: #f8a9b4; --fig: #1c0a10; --fig-ink: #f6dde1; --fig-num: #f8a9b4; --dark: #1c0a10; --dark2: #e6c5cb; --dark-card: #35161f; --bg2: #fdeff1; --ink: #1c0a10; }
-.t-sole { --band: #1f3ce0; --on: #fff; --on2: #d9e0ff; --hi: #fff; --accent: #1f3ce0; --btn: #1f3ce0; --btn-ink: #fff; --btn-h: #162fb8; --pop: #a9bbff; --fig: #dce4ff; --fig-ink: #0c1546; --fig-num: #1f3ce0; --dark: #0c1546; --dark2: #c6d0f7; --dark-card: #1a2562; --bg2: #eff3ff; --ink: #0c1546; }
+.t-sole { --band: #fff; --on: #141414; --on2: #55565f; --hi: #141414; --accent: #c2410c; --btn: #141414; --btn-ink: #fff; --btn-h: #33302e; --pop: #ff8a3d; --fig: #ff6b1a; --fig-ink: #141414; --fig-num: #141414; --dark: #fff1e7; --dark2: #55504c; --dark-card: #fff; --bg2: #f7f4f1; --ink: #141414; }
+.t-sole .oar > div:last-child { background: #141414; } .t-sole .dark { color: #141414; } .t-sole .dark .lessons h3 { color: #c2410c; }
 .oar > div:last-child { background: var(--dark, var(--ink)); }
 .band .brand::after, body:has(.band) .nav:not(.scrolled) .brand::after { color: var(--on); }
 .t-ats .nav:not(.scrolled) .brand::after { color: #ffd400; }
-.t-sole .nav:not(.scrolled) .cv { color: #fff !important; border-color: #fff; }
 body[class^="t-"] .nav:not(.scrolled) .cv:hover { background: var(--on); color: var(--band) !important; }
 .duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .duo h1 { font-size: clamp(46px, 7.4vw, 112px); } .duo .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -347,3 +353,5 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .flow li + li::before { content: "→"; color: var(--pop); margin: 0 clamp(6px, 1.6vw, 24px); font-weight: 500; }
 .band .pause { color: var(--on2); display: block; margin-top: 22px; } .band .pause:hover { color: var(--on); }
 .dark .btn.ghost { border-color: var(--pop); } .dark .btn.ghost:hover { background: var(--pop); color: var(--dark); } .dark p { color: var(--dark2); }
+.adwall img, .beats img { background: var(--bg2); }
+section.tight, section.dark, #next { content-visibility: auto; contain-intrinsic-size: auto 800px; }
