@@ -354,4 +354,3 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .band .pause { color: var(--on2); display: block; margin-top: 22px; } .band .pause:hover { color: var(--on); }
 .dark .btn.ghost { border-color: var(--pop); } .dark .btn.ghost:hover { background: var(--pop); color: var(--dark); } .dark p { color: var(--dark2); }
 .adwall img, .beats img { background: var(--bg2); }
-section.tight, section.dark, #next { content-visibility: auto; contain-intrinsic-size: auto 800px; }
