@@ -12,6 +12,21 @@
   });
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reel previews: load and play only while on screen, silent, with one pause control
+  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  var save = navigator.connection && navigator.connection.saveData;
+  if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
+    var paused = false;
+    var play = function (v) { if (paused) return; if (!v.src) v.src = v.dataset.src; v.muted = true; var p = v.play(); if (p) p.catch(function () {}); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._on = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .25 });
+    vids.forEach(function (v) { io.observe(v); });
+    var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pause'; pb.textContent = 'Pause videos';
+    pb.addEventListener('click', function () { paused = !paused; pb.textContent = paused ? 'Play videos' : 'Pause videos'; vids.forEach(function (v) { if (paused) v.pause(); else if (v._on) play(v); }); });
+    var spot = document.querySelector('.hero .meta') || document.querySelector('.lead .note') || document.querySelector('.band .wrap');
+    if (spot) { if (spot.classList.contains('note')) spot.appendChild(document.createTextNode(' ')); spot.appendChild(pb); }
+  }
+
   var rv = document.querySelectorAll('.rv');
   var show = function () { rv.forEach(function (e) { e.style.opacity = 1; e.style.transform = 'none'; }); };
   if (reduce || !window.gsap) { show(); return; }
@@ -41,9 +56,9 @@
   // signature moment (home only): the two brand cards deal in, then fan apart on scroll
   if (document.querySelector('.stack')) {
     var tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.2 } });
-    tl.from('.card.el', { y: 60, rotate: 10, opacity: 0 }, 0).from('.card.se', { y: 80, rotate: -16, opacity: 0 }, .12).from('.tag', { y: 16, opacity: 0, stagger: .1, duration: .8 }, .5);
-    gsap.to('.card.se', { rotate: -11, xPercent: -6, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.card.el', { rotate: 6, xPercent: 5, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    tl.from('.card.el', { y: 70, opacity: 0 }, 0).from('.card.se', { y: 80, x: 90, rotate: 0, opacity: 0 }, .12).from('.card.at', { y: 80, x: -90, rotate: 0, opacity: 0 }, .12).from('.tag', { y: 16, opacity: 0, stagger: .1, duration: .8 }, .55);
+    gsap.to('.card.se', { rotate: -13, xPercent: -7, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.card.at', { rotate: 13, xPercent: 7, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
   rv.forEach(function (e) {
     var inHero = e.closest('.hero, .page-hero');
