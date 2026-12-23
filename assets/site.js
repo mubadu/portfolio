@@ -13,18 +13,35 @@
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Reel previews: load and play only while on screen, silent, with one pause control
+  // Reel previews: silent, only while on screen. Home: about 5 seconds each, then back to the cover (hover replays).
+  // Case studies: they loop while in view, with one pause control.
   var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
   var save = navigator.connection && navigator.connection.saveData;
+  var once = document.body.classList.contains('home');
   if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
     var paused = false;
     var play = function (v) { if (paused) return; if (!v.src) v.src = v.dataset.src; v.muted = true; var p = v.play(); if (p) p.catch(function () {}); };
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._on = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .25 });
-    vids.forEach(function (v) { io.observe(v); });
-    var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pause'; pb.textContent = 'Pause videos';
-    pb.addEventListener('click', function () { paused = !paused; pb.textContent = paused ? 'Play videos' : 'Pause videos'; vids.forEach(function (v) { if (paused) v.pause(); else if (v._on) play(v); }); });
-    var spot = document.querySelector('.hero .meta') || document.querySelector('.lead .note') || document.querySelector('.band .wrap');
-    if (spot) { if (spot.classList.contains('note')) spot.appendChild(document.createTextNode(' ')); spot.appendChild(pb); }
+    var rest = function (v) { v._done = true; v.pause(); v.load(); };
+    var start = function () {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting; if (!e.isIntersecting) v.pause(); else if (!(once && v._done)) play(v); }); }, { threshold: once ? .6 : .25 });
+      vids.forEach(function (v) {
+        if (once) {
+          v.loop = false;
+          v.addEventListener('timeupdate', function () { if (!v._done && v.currentTime >= 4.8) rest(v); });
+          var card = v.closest('a');
+          card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && v._done) { v._done = false; play(v); } });
+        }
+        io.observe(v);
+      });
+    };
+    // let the words and covers arrive first
+    if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', function () { setTimeout(start, 600); });
+    var spot = !once && document.querySelector('.band .wrap');
+    if (spot) {
+      var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pause'; pb.textContent = 'Pause videos';
+      pb.addEventListener('click', function () { paused = !paused; pb.textContent = paused ? 'Play videos' : 'Pause videos'; vids.forEach(function (v) { if (paused) v.pause(); else if (v._on) play(v); }); });
+      (spot.classList.contains('duo') ? spot.firstElementChild : spot).appendChild(pb);
+    }
   }
 
   var rv = document.querySelectorAll('.rv');
@@ -56,13 +73,13 @@
   // signature moment (home only): the two brand cards deal in, then fan apart on scroll
   if (document.querySelector('.stack')) {
     var tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.2 } });
-    tl.from('.card.el', { y: 70, opacity: 0 }, 0).from('.card.se', { y: 80, x: 90, rotate: 0, opacity: 0 }, .12).from('.card.at', { y: 80, x: -90, rotate: 0, opacity: 0 }, .12).from('.tag', { y: 16, opacity: 0, stagger: .1, duration: .8 }, .55);
+    tl.from('.card.el', { y: 70, opacity: 1 }, 0).from('.card.se', { y: 80, x: 90, rotate: 0 }, .12).from('.card.at', { y: 80, x: -90, rotate: 0 }, .12).from('.tag', { y: 16, opacity: 0, stagger: .1, duration: .8 }, .55);
     gsap.to('.card.se', { rotate: -13, xPercent: -7, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.card.at', { rotate: 13, xPercent: 7, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
   rv.forEach(function (e) {
-    var inHero = e.closest('.hero, .page-hero');
-    gsap.to(e, inHero ? { opacity: 1, y: 0, duration: 1, ease: 'expo.out', delay: .05 } : { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: e, start: 'top 90%', once: true } });
+    if (e.closest('.hero, .page-hero')) return;
+    gsap.to(e, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: e, start: 'top 90%', once: true } });
   });
   // safety: never leave content hidden if a trigger misses (e.g. very short pages, print, anchor jumps)
   setTimeout(function () { ScrollTrigger.refresh(); }, 600);
