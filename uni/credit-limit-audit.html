@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Who the Limit Rewards · Uni project · Basim Durrani</title>
-<meta name="description" content="I looked at how a Taiwanese card company sets credit limits, using 30,000 customer records. About 86% of them had codes nobody had explained, which changes the answer.">
+<meta name="description" content="A policy audit of how a Taiwanese card issuer sets credit limits, across 30,000 customer records, and what 86% undocumented data does to the answer.">
 <meta name="author" content="Basim Durrani">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://mubadu.github.io/portfolio/uni/credit-limit-audit.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Basim Durrani">
 <meta property="og:title" content="Who the Limit Rewards · Basim Durrani">
-<meta property="og:description" content="I looked at how a Taiwanese card company sets credit limits, using 30,000 customer records. About 86% of them had codes nobody had explained, which changes the answer.">
+<meta property="og:description" content="A policy audit of how a Taiwanese card issuer sets credit limits, across 30,000 customer records, and what 86% undocumented data does to the answer.">
 <meta property="og:url" content="https://mubadu.github.io/portfolio/uni/credit-limit-audit.html">
 <meta property="og:image" content="https://mubadu.github.io/portfolio/assets/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
 <header class="page-hero"><div class="wrap">
   <a class="back" href="../index.html#uni">← All uni work</a>
   <h1 class="rv">Who the Limit Rewards</h1>
-  <p class="lede rv">I looked at how a Taiwanese card company sets credit limits, using 30,000 customer records. About 86% of them had codes nobody had explained, which changes the answer.</p>
+  <p class="lede rv">A policy audit of how a Taiwanese card issuer sets credit limits, across 30,000 customer records, and what 86% undocumented data does to the answer.</p>
   <dl class="facts rv"><div><dt>Grade</dt><dd class="hl">High Distinction · 92.5%</dd></div><div><dt>Course</dt><dd>Emerging Technologies, Data and Business Analytics</dd></div><div><dt>Type</dt><dd>Individual, 2026</dd></div><div><dt>Tools</dt><dd>Excel pivot tables, Tableau, regression</dd></div></dl>
 </div></header>
 <section class="tight"><div class="wrap stack-g">
@@ -49,10 +49,10 @@
   <div class="split rv">
     <div><h2 class="sec-h">What I found</h2><p class="sec-lede">The dataset says it has no missing values. When I checked it against its own codebook, 86.5% of records had repayment codes that are never defined, so a normal check for blanks wouldn't pick them up.</p></div>
     <ul class="points">
-      <li><b>You can't just delete the rows</b><span>That leaves 4,056 clients and a 35.4% default rate instead of 22.1%, because it throws out most of the people who pay on time.</span></li>
-      <li><b>Demographics mattered more than behaviour</b><span>They explained more of a client's limit (10.6 points of R²) than repayment history did (8.8 points).</span></li>
-      <li><b>Made for a credit risk manager</b><span>The dashboard is built around their question, and you can filter every chart by group.</span></li>
-      <li><b>Worth checking, not proof</b><span>Clients recorded as marital status “Other” get 41.4% lower limits. That's worth an audit, but you'd need a randomised trial to know if their limits can safely go up.</span></li>
+      <li><b>Deleting the rows is a trap</b><span>It keeps 4,056 clients and reports a 35.4% default rate against 22.1%, because it throws away the better-paying majority.</span></li>
+      <li><b>Demographics outweigh behaviour</b><span>They explained more of a client's limit (10.6 points of R²) than repayment history did (8.8 points).</span></li>
+      <li><b>Built for a decision-maker</b><span>The dashboard answers a credit risk manager's question, with every chart filterable by segment.</span></li>
+      <li><b>A flag, not a verdict</b><span>Clients recorded as marital status “Other” get 41.4% lower limits. That's worth an audit, but you'd need a randomised trial to know if their limits can safely go up.</span></li>
     </ul>
   </div>
   <div class="gallery rv">
