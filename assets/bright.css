@@ -357,3 +357,4 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .nw { white-space: nowrap; }
 .lost { min-height: 78vh; display: grid; align-content: center; padding: 120px 0 80px; }
 .lost p { margin: 18px 0 28px; max-width: 46ch; }
+.reel .play.to::before { content: "→"; inset: 0; border: 0; display: grid; place-items: center; font: 600 20px/1 var(--body); color: var(--play-ink, var(--tri)); }
