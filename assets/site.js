@@ -1,14 +1,17 @@
 // Shared behaviour: nav hairline, copy email, smooth scroll with nav offset, one hero moment, reveals.
 (function () {
+  document.addEventListener('touchstart', function () {}, { passive: true }); // lets phones show the pressed state
   var nav = document.getElementById('nav');
   if (nav) { var f = function () { nav.classList.toggle('scrolled', window.scrollY > 8); }; f(); addEventListener('scroll', f, { passive: true }); }
 
   var b = document.getElementById('copy-email');
   if (b) b.addEventListener('click', function () {
     var t = 'basim.durrani@gmail.com';
-    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { b.textContent = 'Select and copy'; });
-    else b.textContent = 'Select and copy';
+    var done = function () { b.textContent = 'Copied'; b.setAttribute('aria-label', 'Email address copied'); b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copy'; b.setAttribute('aria-label', 'Copy email address'); b.classList.remove('ok'); }, 1600); };
+    // if the browser won't copy, select the address so it's one keypress away
+    var pick = function () { var m = document.querySelector('.contact .mail'); if (m) { var r = document.createRange(); r.selectNodeContents(m); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } b.textContent = 'Selected, now copy'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, pick);
+    else pick();
   });
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -358,3 +358,8 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .lost { min-height: 78vh; display: grid; align-content: center; padding: 120px 0 80px; }
 .lost p { margin: 18px 0 28px; max-width: 46ch; }
 .reel .play.to::before { content: "→"; inset: 0; border: 0; display: grid; place-items: center; font: 600 20px/1 var(--body); color: var(--play-ink, var(--tri)); }
+/* every tap answers at once */
+a, button { -webkit-tap-highlight-color: transparent; }
+a:active, button:active { opacity: .62; transition-duration: 0s; }
+.reel:active, .card:active, .proj a:active { opacity: .82; }
+.copy-btn.ok { background: #fff; color: var(--accent); }
