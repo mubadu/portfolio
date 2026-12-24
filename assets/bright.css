@@ -299,7 +299,7 @@ a.go { text-decoration: none; color: inherit; }
 /* ---- case study colour bands: every accent on a page comes from its own set ---- */
 .t-ats { --band: #0d0d12; --on: #fff; --on2: #c9cad2; --hi: #ffd400; --accent: #0d0d12; --btn: #ffd400; --btn-ink: #0d0d12; --btn-h: #ffdf40; --pop: #ffd400; --fig: #ffd400; --fig-ink: #0d0d12; --fig-num: #0d0d12; --dark: #0d0d12; --dark2: #c9cad2; --dark-card: #1c1c24; --bg2: #f5f4ee; }
 .t-ele { --band: #f8a9b4; --on: #1c0a10; --on2: #4d1f2b; --hi: #1c0a10; --accent: #b3214c; --btn: #e0162b; --btn-ink: #fff; --btn-h: #c30f22; --play: #e0162b; --play-ink: #fff; --pop: #f8a9b4; --fig: #1c0a10; --fig-ink: #f6dde1; --fig-num: #f8a9b4; --dark: #1c0a10; --dark2: #e6c5cb; --dark-card: #35161f; --bg2: #fdeff1; --ink: #1c0a10; }
-.t-sole { --band: #fff; --on: #141414; --on2: #55565f; --hi: #141414; --accent: #c2410c; --btn: #ff6b1a; --btn-ink: #141414; --btn-h: #ff8a3d; --pop: #ff8a3d; --fig: #ff6b1a; --fig-ink: #141414; --fig-num: #141414; --dark: #fff1e7; --dark2: #55504c; --dark-card: #fff; --bg2: #f7f4f1; --ink: #141414; }
+.t-sole { --band: #fff; --on: #141414; --on2: #55565f; --hi: #141414; --accent: #c2410c; --btn: #f26419; --btn-ink: #141414; --btn-h: #ff8a3d; --pop: #ff8a3d; --fig: #f26419; --fig-ink: #141414; --fig-num: #141414; --dark: #fff1e7; --dark2: #55504c; --dark-card: #fff; --bg2: #f7f4f1; --ink: #141414; }
 .t-sole .oar > div:last-child { background: #141414; } .t-sole .dark { color: #141414; } .t-sole .dark .lessons h3 { color: #c2410c; }
 .oar > div:last-child { background: var(--dark, var(--ink)); }
 .band .brand::after, body:has(.band) .nav:not(.scrolled) .brand::after { color: var(--on); }
