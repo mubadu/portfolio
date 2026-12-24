@@ -354,3 +354,6 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .band .pause { color: var(--on2); display: block; margin-top: 22px; } .band .pause:hover { color: var(--on); }
 .dark .btn.ghost { border-color: var(--pop); } .dark .btn.ghost:hover { background: var(--pop); color: var(--dark); } .dark p { color: var(--dark2); }
 .adwall img, .beats img { background: var(--bg2); }
+.nw { white-space: nowrap; }
+.lost { min-height: 78vh; display: grid; align-content: center; padding: 120px 0 80px; }
+.lost p { margin: 18px 0 28px; max-width: 46ch; }
