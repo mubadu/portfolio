@@ -357,9 +357,19 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .nw { white-space: nowrap; }
 .lost { min-height: 78vh; display: grid; align-content: center; padding: 120px 0 80px; }
 .lost p { margin: 18px 0 28px; max-width: 46ch; }
-.reel .play.to::before { content: "→"; inset: 0; border: 0; display: grid; place-items: center; font: 600 20px/1 var(--body); color: var(--play-ink, var(--tri)); }
 /* every tap answers at once */
 a, button { -webkit-tap-highlight-color: transparent; }
 a:active, button:active { opacity: .62; transition-duration: 0s; }
 .reel:active, .card:active, .proj a:active { opacity: .82; }
 .copy-btn.ok { background: #fff; color: var(--accent); }
+.striphead { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: clamp(34px, 4.5vw, 56px); }
+.striphead p { margin: 0; color: var(--on2); font-size: 15.5px; } .striphead + .strip { margin-top: 18px; }
+.arrows { display: flex; gap: 8px; flex: none; }
+.arrows button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--on2); background: none; color: var(--on); font: 600 18px/1 var(--body); cursor: pointer; transition: background .2s, color .2s; }
+.arrows button:hover { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); } .arrows button:disabled { opacity: .32; pointer-events: none; }
+@media (max-width: 760px) { .arrows { display: none; } }
+.player { border: 0; padding: 0; background: none; color: #fff; margin: auto; max-width: none; max-height: none; text-align: center; overflow: visible; }
+.player::backdrop { background: rgba(8,8,11,.9); }
+.player video { display: block; width: min(90vw, 46vh, 484px); width: min(90vw, 46dvh, 484px); height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
+.player p { margin: 12px 0 0; font-weight: 500; font-size: 15px; max-width: min(90vw, 46vh, 484px); margin-inline: auto; }
+.player .x { position: absolute; z-index: 2; right: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; color: #0d0d12; font: 500 26px/1 var(--body); cursor: pointer; }
