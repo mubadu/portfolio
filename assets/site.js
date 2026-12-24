@@ -54,7 +54,7 @@
   if (strip) {
     var ar = [].slice.call(document.querySelectorAll('.arrows button'));
     var sync = function () { ar[0].disabled = strip.scrollLeft < 8; ar[1].disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8; };
-    ar.forEach(function (a) { a.addEventListener('click', function () { strip.scrollBy({ left: a.dataset.go * strip.clientWidth * .6, behavior: reduce ? 'auto' : 'smooth' }); }); });
+    ar.forEach(function (a) { a.addEventListener('click', function () { var r = strip.querySelectorAll('.reel'), step = r[2].offsetLeft - r[0].offsetLeft; /* two Reels a press */ strip.scrollBy({ left: a.dataset.go * step, behavior: reduce ? 'auto' : 'smooth' }); }); });
     strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   }
 
