@@ -16,37 +16,37 @@
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Reel previews: silent, only while on screen. Home: about 5 seconds each, then back to the cover (hover replays).
-  // Case studies: they loop while in view, with one pause control.
-  var held = false, resume = null;
-  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  // Reel previews: calm on purpose. Only one clip on the whole page moves at a time. Each plays once (about 5 seconds)
+  // when it comes into view, then goes back to its cover. Pointing at one with a mouse plays it again.
+  var held = false, cur = null;
+  var vids = [].slice.call(document.querySelectorAll('.reel video[data-src], .card video[data-src]'));
   var save = navigator.connection && navigator.connection.saveData;
-  var once = document.body.classList.contains('home');
+  var mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var stop = function (v) { if (cur === v) cur = null; v.pause(); if (v.src) v.load(); };
+  var play = function (v) { if (cur && cur !== v) stop(cur); cur = v; if (!v.src) v.src = v.dataset.src; v.muted = true; var p = v.play(); if (p) p.catch(function () { if (cur === v) cur = null; }); };
+  var next = function () {
+    if (held || cur) return;
+    // the long strip shows many covers at once on a computer, so only its first clip starts by itself there
+    var v = vids.filter(function (v) { return v._on && !v._done && !(mouse && v.closest('.strip') && v !== vids[0]); })[0];
+    if (v) play(v);
+  };
   if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
-    var paused = false;
-    var play = function (v) { if (paused || held) return; if (!v.src) v.src = v.dataset.src; v.muted = true; var p = v.play(); if (p) p.catch(function () {}); };
-    var rest = function (v) { v._done = true; v.pause(); v.load(); };
-    resume = function () { vids.forEach(function (v) { if (v._on) play(v); }); };
     var start = function () {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting; if (!e.isIntersecting) v.pause(); else if (!(once && v._done)) play(v); }); }, { threshold: once ? .6 : .25 });
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting; if (!v._on && cur === v) stop(v); });
+        next();
+      }, { threshold: .6 });
       vids.forEach(function (v) {
-        if (once) {
-          v.loop = false;
-          v.addEventListener('timeupdate', function () { if (!v._done && v.currentTime >= 4.8) rest(v); });
-          var card = v.closest('a');
-          card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && v._done) { v._done = false; play(v); } });
-        }
+        v.loop = false;
+        v.addEventListener('ended', function () { v._done = true; stop(v); setTimeout(next, 500); });
+        var card = v.closest('a');
+        card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !held && cur !== v) play(v); });
+        card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && cur === v) { v._done = true; stop(v); } });
         io.observe(v);
       });
     };
     // let the words and covers arrive first
     if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', function () { setTimeout(start, 600); });
-    var spot = !once && document.querySelector('.band .wrap');
-    if (spot) {
-      var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pause'; pb.textContent = 'Pause videos';
-      pb.addEventListener('click', function () { paused = !paused; pb.textContent = paused ? 'Play videos' : 'Pause videos'; vids.forEach(function (v) { if (paused) v.pause(); else if (v._on) play(v); }); });
-      (spot.classList.contains('duo') ? spot.firstElementChild : spot).appendChild(pb);
-    }
   }
 
   // Reel strip: arrow buttons on computers
@@ -63,14 +63,14 @@
   if (dlg && dlg.showModal) {
     var pv = dlg.querySelector('video'), cap = dlg.querySelector('p');
     var open = function (a) {
-      vids.forEach(function (v) { v.pause(); }); held = true;
+      held = true; if (cur) stop(cur);
       pv.poster = a.querySelector('video').poster; pv.src = a.href; cap.textContent = a.dataset.reel; dlg.showModal();
       var q = pv.play(); if (q) q.catch(function () {});
     };
     document.querySelectorAll('a[data-reel]').forEach(function (a) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a); }); });
     dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function () { pv.pause(); pv.removeAttribute('src'); pv.load(); held = false; if (resume) resume(); });
+    dlg.addEventListener('close', function () { pv.pause(); pv.removeAttribute('src'); pv.load(); held = false; });
     var from = /^#r-\w+$/.test(location.hash) && document.querySelector('a' + location.hash);
     if (from) { from.scrollIntoView({ block: 'center', inline: 'center' }); open(from); history.replaceState(null, '', location.pathname); }
   }

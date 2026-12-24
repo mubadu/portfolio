@@ -295,12 +295,10 @@ a.go { text-decoration: none; color: inherit; }
 @media (max-width: 560px) { .lessons.four { grid-template-columns: minmax(0, 1fr); } }
 .proj .th { aspect-ratio: 16 / 10; }
 @media (max-width: 860px) { .split > figure .phone, .stack-g > figure .phone { max-width: 400px; } }
-.pause { font: 500 14.5px var(--body); color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 24px; }
-.pause:hover { color: var(--ink); }
 
 /* ---- case study colour bands: every accent on a page comes from its own set ---- */
 .t-ats { --band: #0d0d12; --on: #fff; --on2: #c9cad2; --hi: #ffd400; --accent: #0d0d12; --btn: #ffd400; --btn-ink: #0d0d12; --btn-h: #ffdf40; --pop: #ffd400; --fig: #ffd400; --fig-ink: #0d0d12; --fig-num: #0d0d12; --dark: #0d0d12; --dark2: #c9cad2; --dark-card: #1c1c24; --bg2: #f5f4ee; }
-.t-ele { --band: #f8a9b4; --on: #1c0a10; --on2: #4d1f2b; --hi: #1c0a10; --accent: #b3214c; --btn: #ff4a1f; --btn-ink: #1c0a10; --btn-h: #ff6a45; --play: #ff4a1f; --play-ink: #1c0a10; --pop: #f8a9b4; --fig: #1c0a10; --fig-ink: #f6dde1; --fig-num: #f8a9b4; --dark: #1c0a10; --dark2: #e6c5cb; --dark-card: #35161f; --bg2: #fdeff1; --ink: #1c0a10; }
+.t-ele { --band: #f8a9b4; --on: #1c0a10; --on2: #4d1f2b; --hi: #1c0a10; --accent: #b3214c; --btn: #e0162b; --btn-ink: #fff; --btn-h: #c30f22; --play: #e0162b; --play-ink: #fff; --pop: #f8a9b4; --fig: #1c0a10; --fig-ink: #f6dde1; --fig-num: #f8a9b4; --dark: #1c0a10; --dark2: #e6c5cb; --dark-card: #35161f; --bg2: #fdeff1; --ink: #1c0a10; }
 .t-sole { --band: #fff; --on: #141414; --on2: #55565f; --hi: #141414; --accent: #c2410c; --btn: #ff6b1a; --btn-ink: #141414; --btn-h: #ff8a3d; --pop: #ff8a3d; --fig: #ff6b1a; --fig-ink: #141414; --fig-num: #141414; --dark: #fff1e7; --dark2: #55504c; --dark-card: #fff; --bg2: #f7f4f1; --ink: #141414; }
 .t-sole .oar > div:last-child { background: #141414; } .t-sole .dark { color: #141414; } .t-sole .dark .lessons h3 { color: #c2410c; }
 .oar > div:last-child { background: var(--dark, var(--ink)); }
@@ -351,7 +349,6 @@ body:has(.band) .nav:not(.scrolled) ul a { color: var(--on); }
 .dark .lessons > div { background: var(--dark-card); } .dark .lessons p { color: var(--dark2); } .dark .lessons h3 { color: var(--pop); }
 .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 0; font: 700 clamp(17px, 3vw, 42px)/1 var(--display); letter-spacing: -.03em; }
 .flow li + li::before { content: "→"; color: var(--pop); margin: 0 clamp(6px, 1.6vw, 24px); font-weight: 500; }
-.band .pause { color: var(--on2); display: block; margin-top: 22px; } .band .pause:hover { color: var(--on); }
 .dark .btn.ghost { border-color: var(--pop); } .dark .btn.ghost:hover { background: var(--pop); color: var(--dark); } .dark p { color: var(--dark2); }
 .adwall img, .beats img { background: var(--bg2); }
 .nw { white-space: nowrap; }
@@ -374,4 +371,4 @@ a:active, button:active { opacity: .62; transition-duration: 0s; }
 .player p { margin: 12px 0 0; font-weight: 500; font-size: 15px; max-width: min(90vw, 46vh, 484px); margin-inline: auto; }
 .player .x { position: absolute; z-index: 2; right: -8px; top: -8px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; color: #0d0d12; font: 500 26px/1 var(--body); cursor: pointer; }
 /* one accent per page: only on the main number and what you can press */
-.t-ele .figures .wrap > :first-child b { color: #ff4a1f; }
+.t-ele .figures .wrap > :first-child b { color: #ff3b4e; }
